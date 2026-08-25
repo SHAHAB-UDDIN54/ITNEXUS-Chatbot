@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ITNEXUS Office Knowledge Base</title>
+
+    <link
+        rel="stylesheet"
+        href="./style.css"
+    >
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="container header-content">
+
+            <div class="logo">
+                <h1>ITNEXUS</h1>
+                <span>Office Knowledge Base</span>
+            </div>
+
+            <nav class="navigation">
+                <a href="#home">Home</a>
+                <a href="#ask">Ask Question</a>
+                <a href="admin.html" class="admin-button">Admin Dashboard</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main id="home">
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="container">
+
+                <h2>
+                    Welcome to ITNEXUS
+                </h2>
+
+                <p>
+                    Ask questions about the organization's
+                    approved knowledge and information.
+                </p>
+
+                <a
+                    href="#ask"
+                    class="primary-button"
+                >
+                    Ask a Question
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Question Section -->
+        <section
+            id="ask"
+            class="question-section"
+        >
+
+            <div class="container">
+
+                <div class="question-card">
+
+                    <h2>Ask Your Question</h2>
+
+                    <p class="section-description">
+                        Enter your question !?
+                    </p>
+
+
+                    <!-- Question Form -->
+                    <form id="question-form">
+
+                        <label for="question">
+                            Your Question
+                        </label>
+
+                        <textarea
+                            id="question"
+                            name="question"
+                            rows="5"
+                            placeholder="Type your question here..."
+                            required
+                        ></textarea>
+
+                        <button
+                            type="submit"
+                            id="submit-button"
+                            class="primary-button"
+                        >
+                            Ask Question
+                        </button>
+
+                    </form>
+
+
+                    <!-- Loading Message -->
+                    <div
+                        id="loading"
+                        class="message loading hidden"
+                    >
+                        Please wait... Answer searching.
+                    </div>
+
+
+                    <!-- Error Message -->
+                    <div
+                        id="error-message"
+                        class="message error hidden"
+                    ></div>
+
+
+                    <!-- Answer Section -->
+                    <div
+                        id="answer-section"
+                        class="answer-section hidden"
+                    >
+
+                        <h3>Answer</h3>
+
+                        <!-- Answer -->
+                        <div
+                            id="answer"
+                            class="answer-box"
+                        ></div>
+
+
+                        <!-- Source References -->
+                        <div
+                            id="sources-section"
+                            class="sources-section hidden"
+                        >
+
+                            <h4>Sources</h4>
+
+                            <ul id="sources-list"></ul>
+
+                        </div>
+
+
+                        <!-- Feedback -->
+                        <div
+                            id="feedback-section"
+                            class="feedback-section"
+                        >
+
+                            <p>
+                                Was this answer helpful?
+                            </p>
+
+                            <button
+                                type="button"
+                                id="feedback-yes"
+                            >
+                                👍 Yes
+                            </button>
+
+                            <button
+                                type="button"
+                                id="feedback-no"
+                            >
+                                👎 No
+                            </button>
+
+                        </div>
+
+
+                        <!-- Admin Review Status -->
+                        <div
+                            id="review-message"
+                            class="message review hidden"
+                        >
+                            Your question has been sent to an
+                            administrator for review.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                © 2026 ITNEXUS Office Knowledge Base
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="./app.js"></script>
+
+</body>
+
+</html>

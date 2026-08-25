@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>INTEXUS Admin Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="admin.css"
+    >
+</head>
+
+<body>
+
+    <!-- ==========================================
+         SIDEBAR
+    =========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                I
+            </div>
+
+            <div>
+                <h2>ITNEXUS</h2>
+                <span>Admin Panel</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <button
+                class="nav-item active"
+                id="dashboardNav"
+                type="button"
+            >
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </button>
+
+
+            <button
+                class="nav-item"
+                id="feedbackNav"
+                type="button"
+            >
+                <span class="nav-icon">◉</span>
+                Feedback
+            </button>
+
+
+            <button
+                class="nav-item"
+                id="reviewsNav"
+                type="button"
+            >
+                <span class="nav-icon">!</span>
+                Review Questions
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a
+                href="index.html"
+                class="back-link"
+            >
+                ← Back to Knowledge Base
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Admin Dashboard</h1>
+
+                <p>
+                    Manage ITNEXUS knowledge base activity,
+                    feedback and review questions.
+                </p>
+
+            </div>
+
+
+            <button
+                id="refreshButton"
+                class="refresh-button"
+                type="button"
+            >
+                ↻ Refresh
+            </button>
+
+        </header>
+
+
+        <!-- ======================================
+             ERROR MESSAGE
+        ======================================= -->
+
+        <div
+            id="errorMessage"
+            class="alert error-alert hidden"
+        >
+
+            <span>⚠</span>
+
+            <span id="errorText">
+                Something went wrong.
+            </span>
+
+        </div>
+
+
+        <!-- ======================================
+             LOADING
+        ======================================= -->
+
+        <div
+            id="loadingMessage"
+            class="loading-box"
+        >
+
+            <div class="spinner"></div>
+
+            <span>
+                Loading dashboard...
+            </span>
+
+        </div>
+
+
+        <!-- ======================================
+             DASHBOARD
+        ======================================= -->
+
+        <section id="dashboardSection">
+
+            <!-- ==================================
+                 STAT CARDS
+            =================================== -->
+
+            <div class="stats-grid">
+
+                <!-- TOTAL FEEDBACK -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ◉
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Total Feedback
+                        </span>
+
+                        <strong
+                            id="totalFeedback"
+                            class="stat-value"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- POSITIVE -->
+
+                <div class="stat-card positive">
+
+                    <div class="stat-icon">
+                        👍
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Positive Feedback
+                        </span>
+
+                        <strong
+                            id="positiveFeedback"
+                            class="stat-value"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NEGATIVE -->
+
+                <div class="stat-card negative">
+
+                    <div class="stat-icon">
+                        👎
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Negative Feedback
+                        </span>
+
+                        <strong
+                            id="negativeFeedback"
+                            class="stat-value"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PENDING -->
+
+                <div class="stat-card warning">
+
+                    <div class="stat-icon">
+                        !
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Pending Reviews
+                        </span>
+
+                        <strong
+                            id="pendingReviews"
+                            class="stat-value"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REVIEWED -->
+
+                <div class="stat-card reviewed">
+
+                    <div class="stat-icon">
+                        ✓
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span class="stat-label">
+                            Reviewed Questions
+                        </span>
+
+                        <strong
+                            id="reviewedQuestions"
+                            class="stat-value"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 FEEDBACK SECTION
+            =================================== -->
+
+            <section
+                id="feedbackSection"
+                class="dashboard-card"
+            >
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            User Feedback
+                        </h2>
+
+                        <p>
+                            Latest feedback submitted by users.
+                        </p>
+
+                    </div>
+
+                    <span
+                        id="feedbackCount"
+                        class="count-badge"
+                    >
+                        0 records
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Question</th>
+
+                                <th>Answer</th>
+
+                                <th>Feedback</th>
+
+                                <th>Date</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="feedbackTableBody">
+                        </tbody>
+
+                    </table>
+
+
+                    <div
+                        id="feedbackEmpty"
+                        class="empty-state hidden"
+                    >
+
+                        <div class="empty-icon">
+                            ◉
+                        </div>
+
+                        <h3>
+                            No feedback yet
+                        </h3>
+
+                        <p>
+                            User feedback will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 REVIEW QUESTIONS
+            =================================== -->
+
+            <section
+                id="reviewsSection"
+                class="dashboard-card"
+            >
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Review Questions
+                        </h2>
+
+                        <p>
+                            Questions that require admin review.
+                        </p>
+
+                    </div>
+
+                    <span
+                        id="reviewCount"
+                        class="count-badge warning-badge"
+                    >
+                        0 records
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Question</th>
+
+                                <th>Answer</th>
+
+                                <th>Status</th>
+
+                                <th>Created</th>
+
+                                <th>Reviewed</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="reviewsTableBody">
+                        </tbody>
+
+                    </table>
+
+
+                    <div
+                        id="reviewsEmpty"
+                        class="empty-state hidden"
+                    >
+
+                        <div class="empty-icon">
+                            ✓
+                        </div>
+
+                        <h3>
+                            No review questions
+                        </h3>
+
+                        <p>
+                            There are currently no review questions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ======================================
+             FOOTER
+        ======================================= -->
+
+        <footer class="footer">
+
+            <span>
+                ITNEXUS Admin Dashboard
+            </span>
+
+            <span>
+                API:
+                <span id="apiStatus">
+                    Checking...
+                </span>
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>
