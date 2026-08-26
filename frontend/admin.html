@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -15,13 +16,16 @@
         rel="stylesheet"
         href="admin.css"
     >
+
 </head>
+
 
 <body>
 
-    <!-- ==========================================
+
+    <!-- =====================================================
          SIDEBAR
-    =========================================== -->
+    ====================================================== -->
 
     <aside class="sidebar">
 
@@ -32,8 +36,13 @@
             </div>
 
             <div>
+
                 <h2>ITNEXUS</h2>
-                <span>Admin Panel</span>
+
+                <span>
+                    Admin Panel
+                </span>
+
             </div>
 
         </div>
@@ -46,8 +55,13 @@
                 id="dashboardNav"
                 type="button"
             >
-                <span class="nav-icon">▦</span>
+
+                <span class="nav-icon">
+                    ▦
+                </span>
+
                 Dashboard
+
             </button>
 
 
@@ -56,8 +70,13 @@
                 id="feedbackNav"
                 type="button"
             >
-                <span class="nav-icon">◉</span>
+
+                <span class="nav-icon">
+                    ◉
+                </span>
+
                 Feedback
+
             </button>
 
 
@@ -66,8 +85,13 @@
                 id="reviewsNav"
                 type="button"
             >
-                <span class="nav-icon">!</span>
+
+                <span class="nav-icon">
+                    !
+                </span>
+
                 Review Questions
+
             </button>
 
         </nav>
@@ -87,19 +111,24 @@
     </aside>
 
 
-    <!-- ==========================================
+    <!-- =====================================================
          MAIN CONTENT
-    =========================================== -->
+    ====================================================== -->
 
     <main class="main-content">
 
-        <!-- HEADER -->
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
 
         <header class="topbar">
 
             <div>
 
-                <h1>Admin Dashboard</h1>
+                <h1>
+                    Admin Dashboard
+                </h1>
 
                 <p>
                     Manage ITNEXUS knowledge base activity,
@@ -114,22 +143,26 @@
                 class="refresh-button"
                 type="button"
             >
+
                 ↻ Refresh
+
             </button>
 
         </header>
 
 
-        <!-- ======================================
+        <!-- =================================================
              ERROR MESSAGE
-        ======================================= -->
+        ================================================== -->
 
         <div
             id="errorMessage"
             class="alert error-alert hidden"
         >
 
-            <span>⚠</span>
+            <span>
+                ⚠
+            </span>
 
             <span id="errorText">
                 Something went wrong.
@@ -138,9 +171,9 @@
         </div>
 
 
-        <!-- ======================================
+        <!-- =================================================
              LOADING
-        ======================================= -->
+        ================================================== -->
 
         <div
             id="loadingMessage"
@@ -156,17 +189,19 @@
         </div>
 
 
-        <!-- ======================================
-             DASHBOARD
-        ======================================= -->
+        <!-- =================================================
+             DASHBOARD SECTION
+        ================================================== -->
 
         <section id="dashboardSection">
 
-            <!-- ==================================
-                 STAT CARDS
-            =================================== -->
+
+            <!-- =================================================
+                 STATISTICS
+            ================================================== -->
 
             <div class="stats-grid">
+
 
                 <!-- TOTAL FEEDBACK -->
 
@@ -297,12 +332,13 @@
 
                 </div>
 
+
             </div>
 
 
-            <!-- ==================================
+            <!-- =================================================
                  FEEDBACK SECTION
-            =================================== -->
+            ================================================== -->
 
             <section
                 id="feedbackSection"
@@ -323,6 +359,7 @@
 
                     </div>
 
+
                     <span
                         id="feedbackCount"
                         class="count-badge"
@@ -341,22 +378,38 @@
 
                             <tr>
 
-                                <th>ID</th>
+                                <th>
+                                    ID
+                                </th>
 
-                                <th>Question</th>
+                                <th>
+                                    Question
+                                </th>
 
-                                <th>Answer</th>
+                                <th>
+                                    Answer
+                                </th>
 
-                                <th>Feedback</th>
+                                <th>
+                                    Feedback
+                                </th>
 
-                                <th>Date</th>
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
 
                             </tr>
 
                         </thead>
 
 
-                        <tbody id="feedbackTableBody">
+                        <tbody
+                            id="feedbackTableBody"
+                        >
                         </tbody>
 
                     </table>
@@ -386,9 +439,9 @@
             </section>
 
 
-            <!-- ==================================
+            <!-- =================================================
                  REVIEW QUESTIONS
-            =================================== -->
+            ================================================== -->
 
             <section
                 id="reviewsSection"
@@ -409,6 +462,7 @@
 
                     </div>
 
+
                     <span
                         id="reviewCount"
                         class="count-badge warning-badge"
@@ -427,26 +481,42 @@
 
                             <tr>
 
-                                <th>ID</th>
+                                <th>
+                                    ID
+                                </th>
 
-                                <th>Question</th>
+                                <th>
+                                    Question
+                                </th>
 
-                                <th>Answer</th>
+                                <th>
+                                    Answer
+                                </th>
 
-                                <th>Status</th>
+                                <th>
+                                    Status
+                                </th>
 
-                                <th>Created</th>
+                                <th>
+                                    Created
+                                </th>
 
-                                <th>Reviewed</th>
+                                <th>
+                                    Reviewed
+                                </th>
 
-                                <th>Action</th>
+                                <th>
+                                    Action
+                                </th>
 
                             </tr>
 
                         </thead>
 
 
-                        <tbody id="reviewsTableBody">
+                        <tbody
+                            id="reviewsTableBody"
+                        >
                         </tbody>
 
                     </table>
@@ -475,12 +545,13 @@
 
             </section>
 
+
         </section>
 
 
-        <!-- ======================================
+        <!-- =================================================
              FOOTER
-        ======================================= -->
+        ================================================== -->
 
         <footer class="footer">
 
@@ -488,23 +559,29 @@
                 ITNEXUS Admin Dashboard
             </span>
 
+
             <span>
+
                 API:
+
                 <span id="apiStatus">
                     Checking...
                 </span>
+
             </span>
 
         </footer>
 
+
     </main>
 
 
-    <!-- ==========================================
+    <!-- =====================================================
          JAVASCRIPT
-    =========================================== -->
+    ====================================================== -->
 
     <script src="admin.js"></script>
+
 
 </body>
 

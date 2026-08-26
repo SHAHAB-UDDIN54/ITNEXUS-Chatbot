@@ -1,18 +1,19 @@
-// ==========================================
+// ============================================================
 // INTEXUS - ADMIN DASHBOARD
-// ==========================================
+// COMPLETE UPDATED VERSION
+// ============================================================
 
 
-// ==========================================
+// ============================================================
 // API CONFIGURATION
-// ==========================================
+// ============================================================
 
 const API_URL = "http://127.0.0.1:8000";
 
 
-// ==========================================
+// ============================================================
 // API ENDPOINTS
-// ==========================================
+// ============================================================
 
 const API_ENDPOINTS = {
 
@@ -27,14 +28,22 @@ const API_ENDPOINTS = {
 
     reviewAnswer:
         (id) =>
+            `${API_URL}/api/admin/reviews/${id}`,
+
+    deleteFeedback:
+        (id) =>
+            `${API_URL}/api/admin/feedback/${id}`,
+
+    deleteReview:
+        (id) =>
             `${API_URL}/api/admin/reviews/${id}`
 
 };
 
 
-// ==========================================
+// ============================================================
 // DOM ELEMENTS
-// ==========================================
+// ============================================================
 
 const elements = {
 
@@ -133,17 +142,31 @@ const elements = {
 };
 
 
-// ==========================================
+// ============================================================
 // PAGE INITIALIZATION
-// ==========================================
+// ============================================================
 
 document.addEventListener(
     "DOMContentLoaded",
     () => {
 
         console.log(
+            "================================================"
+        );
+
+        console.log(
             "ITNEXUS Admin Dashboard starting..."
         );
+
+        console.log(
+            "API:",
+            API_URL
+        );
+
+        console.log(
+            "================================================"
+        );
+
 
         loadDashboard();
 
@@ -155,9 +178,9 @@ document.addEventListener(
 );
 
 
-// ==========================================
+// ============================================================
 // LOAD COMPLETE DASHBOARD
-// ==========================================
+// ============================================================
 
 async function loadDashboard() {
 
@@ -211,15 +234,21 @@ async function loadDashboard() {
         );
 
 
-        // Update dashboard
+        // Update statistics
 
         updateStats(
             stats
         );
 
+
+        // Update feedback table
+
         updateFeedbackTable(
             feedbackData
         );
+
+
+        // Update reviews table
 
         updateReviewsTable(
             reviewData
@@ -234,7 +263,7 @@ async function loadDashboard() {
 
 
         console.log(
-            "ITNEXUS Admin Dashboard loaded successfully."
+            "Dashboard loaded successfully."
         );
 
     }
@@ -271,9 +300,9 @@ async function loadDashboard() {
 }
 
 
-// ==========================================
-// FETCH JSON FROM API
-// ==========================================
+// ============================================================
+// FETCH JSON
+// ============================================================
 
 async function fetchJSON(url) {
 
@@ -302,8 +331,7 @@ async function fetchJSON(url) {
 
     try {
 
-        data =
-            await response.json();
+        data = await response.json();
 
     }
 
@@ -336,9 +364,9 @@ async function fetchJSON(url) {
 }
 
 
-// ==========================================
+// ============================================================
 // UPDATE STATISTICS
-// ==========================================
+// ============================================================
 
 function updateStats(stats) {
 
@@ -374,9 +402,9 @@ function updateStats(stats) {
 }
 
 
-// ==========================================
+// ============================================================
 // UPDATE FEEDBACK TABLE
-// ==========================================
+// ============================================================
 
 function updateFeedbackTable(data) {
 
@@ -433,9 +461,9 @@ function updateFeedbackTable(data) {
                 );
 
 
-            // ----------------------------------
+            // =================================================
             // ID
-            // ----------------------------------
+            // =================================================
 
             const idCell =
                 document.createElement(
@@ -446,9 +474,9 @@ function updateFeedbackTable(data) {
                 item.id ?? "-";
 
 
-            // ----------------------------------
+            // =================================================
             // QUESTION
-            // ----------------------------------
+            // =================================================
 
             const questionCell =
                 document.createElement(
@@ -462,9 +490,9 @@ function updateFeedbackTable(data) {
                 item.question || "-";
 
 
-            // ----------------------------------
+            // =================================================
             // ANSWER
-            // ----------------------------------
+            // =================================================
 
             const answerCell =
                 document.createElement(
@@ -478,9 +506,9 @@ function updateFeedbackTable(data) {
                 item.answer || "-";
 
 
-            // ----------------------------------
+            // =================================================
             // FEEDBACK
-            // ----------------------------------
+            // =================================================
 
             const feedbackCell =
                 document.createElement(
@@ -534,9 +562,9 @@ function updateFeedbackTable(data) {
             );
 
 
-            // ----------------------------------
+            // =================================================
             // DATE
-            // ----------------------------------
+            // =================================================
 
             const dateCell =
                 document.createElement(
@@ -549,9 +577,39 @@ function updateFeedbackTable(data) {
                 );
 
 
-            // ----------------------------------
+            // =================================================
+            // DELETE ACTION
+            // =================================================
+
+            const actionCell =
+                document.createElement(
+                    "td"
+                );
+
+            actionCell.className =
+                "action-cell";
+
+
+            const deleteButton =
+                createDeleteButton(
+                    "Delete",
+                    () =>
+                        deleteFeedback(
+                            item.id,
+                            row,
+                            deleteButton
+                        )
+                );
+
+
+            actionCell.appendChild(
+                deleteButton
+            );
+
+
+            // =================================================
             // ADD CELLS
-            // ----------------------------------
+            // =================================================
 
             row.appendChild(
                 idCell
@@ -573,6 +631,10 @@ function updateFeedbackTable(data) {
                 dateCell
             );
 
+            row.appendChild(
+                actionCell
+            );
+
 
             elements.feedbackTableBody.appendChild(
                 row
@@ -584,9 +646,9 @@ function updateFeedbackTable(data) {
 }
 
 
-// ==========================================
+// ============================================================
 // UPDATE REVIEW QUESTIONS TABLE
-// ==========================================
+// ============================================================
 
 function updateReviewsTable(data) {
 
@@ -643,9 +705,9 @@ function updateReviewsTable(data) {
                 );
 
 
-            // ----------------------------------
+            // =================================================
             // ID
-            // ----------------------------------
+            // =================================================
 
             const idCell =
                 document.createElement(
@@ -656,9 +718,9 @@ function updateReviewsTable(data) {
                 item.id ?? "-";
 
 
-            // ----------------------------------
+            // =================================================
             // QUESTION
-            // ----------------------------------
+            // =================================================
 
             const questionCell =
                 document.createElement(
@@ -672,9 +734,9 @@ function updateReviewsTable(data) {
                 item.question || "-";
 
 
-            // ----------------------------------
+            // =================================================
             // ANSWER
-            // ----------------------------------
+            // =================================================
 
             const answerCell =
                 document.createElement(
@@ -688,9 +750,9 @@ function updateReviewsTable(data) {
                 item.answer || "-";
 
 
-            // ----------------------------------
+            // =================================================
             // STATUS
-            // ----------------------------------
+            // =================================================
 
             const statusCell =
                 document.createElement(
@@ -744,9 +806,9 @@ function updateReviewsTable(data) {
             );
 
 
-            // ----------------------------------
+            // =================================================
             // CREATED DATE
-            // ----------------------------------
+            // =================================================
 
             const createdCell =
                 document.createElement(
@@ -759,9 +821,9 @@ function updateReviewsTable(data) {
                 );
 
 
-            // ----------------------------------
+            // =================================================
             // REVIEWED DATE
-            // ----------------------------------
+            // =================================================
 
             const reviewedCell =
                 document.createElement(
@@ -776,9 +838,9 @@ function updateReviewsTable(data) {
                     : "—";
 
 
-            // ----------------------------------
+            // =================================================
             // ACTION
-            // ----------------------------------
+            // =================================================
 
             const actionCell =
                 document.createElement(
@@ -789,12 +851,28 @@ function updateReviewsTable(data) {
                 "action-cell";
 
 
+            // -----------------------------------------------
+            // ANSWER FORM
+            // -----------------------------------------------
+
             if (
                 status === "reviewed"
             ) {
 
-                actionCell.textContent =
+                const answeredText =
+                    document.createElement(
+                        "span"
+                    );
+
+                answeredText.className =
+                    "answered-text";
+
+                answeredText.textContent =
                     "✓ Answered";
+
+                actionCell.appendChild(
+                    answeredText
+                );
 
             }
 
@@ -809,9 +887,30 @@ function updateReviewsTable(data) {
             }
 
 
-            // ----------------------------------
+            // -----------------------------------------------
+            // DELETE BUTTON
+            // -----------------------------------------------
+
+            const deleteButton =
+                createDeleteButton(
+                    "Delete",
+                    () =>
+                        deleteReviewQuestion(
+                            item.id,
+                            row,
+                            deleteButton
+                        )
+                );
+
+
+            actionCell.appendChild(
+                deleteButton
+            );
+
+
+            // =================================================
             // ADD CELLS
-            // ----------------------------------
+            // =================================================
 
             row.appendChild(
                 idCell
@@ -852,9 +951,364 @@ function updateReviewsTable(data) {
 }
 
 
-// ==========================================
+// ============================================================
+// CREATE DELETE BUTTON
+// ============================================================
+
+function createDeleteButton(
+    text,
+    clickHandler
+) {
+
+    const button =
+        document.createElement(
+            "button"
+        );
+
+
+    button.type =
+        "button";
+
+
+    button.className =
+        "delete-button";
+
+
+    button.textContent =
+        `🗑 ${text}`;
+
+
+    button.title =
+        "Delete this record";
+
+
+    button.addEventListener(
+        "click",
+        clickHandler
+    );
+
+
+    return button;
+
+}
+
+
+// ============================================================
+// DELETE FEEDBACK
+// ============================================================
+
+async function deleteFeedback(
+    feedbackId,
+    row,
+    deleteButton
+) {
+
+    if (!feedbackId) {
+
+        alert(
+            "Invalid feedback ID."
+        );
+
+        return;
+
+    }
+
+
+    // Confirmation
+
+    const confirmed =
+        window.confirm(
+            "Are you sure you want to delete this feedback?\n\n" +
+            "This action cannot be undone."
+        );
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+    // Button loading
+
+    if (deleteButton) {
+
+        deleteButton.disabled =
+            true;
+
+        deleteButton.textContent =
+            "Deleting...";
+
+    }
+
+
+    try {
+
+        console.log(
+            `Deleting feedback #${feedbackId}...`
+        );
+
+
+        const response =
+            await fetch(
+                API_ENDPOINTS.deleteFeedback(
+                    feedbackId
+                ),
+                {
+                    method: "DELETE"
+                }
+            );
+
+
+        let data = {};
+
+
+        try {
+
+            data =
+                await response.json();
+
+        }
+
+        catch (error) {
+
+            data = {};
+
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+
+                data.detail ||
+
+                data.message ||
+
+                `Delete failed: ${response.status}`
+
+            );
+
+        }
+
+
+        console.log(
+            "Feedback deleted:",
+            data
+        );
+
+
+        // Remove row immediately
+
+        if (row) {
+
+            row.remove();
+
+        }
+
+
+        // Reload dashboard
+
+        await loadDashboard();
+
+
+        console.log(
+            `Feedback #${feedbackId} deleted successfully.`
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Delete feedback error:",
+            error
+        );
+
+
+        alert(
+            getErrorMessage(error)
+        );
+
+
+        // Restore button
+
+        if (deleteButton) {
+
+            deleteButton.disabled =
+                false;
+
+            deleteButton.textContent =
+                "🗑 Delete";
+
+        }
+
+    }
+
+}
+
+
+// ============================================================
+// DELETE REVIEW QUESTION
+// ============================================================
+
+async function deleteReviewQuestion(
+    reviewId,
+    row,
+    deleteButton
+) {
+
+    if (!reviewId) {
+
+        alert(
+            "Invalid review question ID."
+        );
+
+        return;
+
+    }
+
+
+    // Confirmation
+
+    const confirmed =
+        window.confirm(
+            "Are you sure you want to delete this review question?\n\n" +
+            "The question will be permanently removed.\n\n" +
+            "This action cannot be undone."
+        );
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+    // Button loading
+
+    if (deleteButton) {
+
+        deleteButton.disabled =
+            true;
+
+        deleteButton.textContent =
+            "Deleting...";
+
+    }
+
+
+    try {
+
+        console.log(
+            `Deleting review question #${reviewId}...`
+        );
+
+
+        const response =
+            await fetch(
+                API_ENDPOINTS.deleteReview(
+                    reviewId
+                ),
+                {
+                    method: "DELETE"
+                }
+            );
+
+
+        let data = {};
+
+
+        try {
+
+            data =
+                await response.json();
+
+        }
+
+        catch (error) {
+
+            data = {};
+
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+
+                data.detail ||
+
+                data.message ||
+
+                `Delete failed: ${response.status}`
+
+            );
+
+        }
+
+
+        console.log(
+            "Review question deleted:",
+            data
+        );
+
+
+        // Remove row immediately
+
+        if (row) {
+
+            row.remove();
+
+        }
+
+
+        // Reload dashboard
+
+        await loadDashboard();
+
+
+        console.log(
+            `Review question #${reviewId} deleted successfully.`
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Delete review question error:",
+            error
+        );
+
+
+        alert(
+            getErrorMessage(error)
+        );
+
+
+        // Restore button
+
+        if (deleteButton) {
+
+            deleteButton.disabled =
+                false;
+
+            deleteButton.textContent =
+                "🗑 Delete";
+
+        }
+
+    }
+
+}
+
+
+// ============================================================
 // BUILD ANSWER FORM
-// ==========================================
+// ============================================================
 
 function buildAnswerForm(item) {
 
@@ -867,9 +1321,9 @@ function buildAnswerForm(item) {
         "answer-form";
 
 
-    // ----------------------------------
+    // =================================================
     // TEXTAREA
-    // ----------------------------------
+    // =================================================
 
     const textarea =
         document.createElement(
@@ -882,12 +1336,13 @@ function buildAnswerForm(item) {
     textarea.placeholder =
         "Type the answer to save & teach the chatbot...";
 
-    textarea.rows = 3;
+    textarea.rows =
+        3;
 
 
-    // ----------------------------------
+    // =================================================
     // SUBMIT BUTTON
-    // ----------------------------------
+    // =================================================
 
     const submitButton =
         document.createElement(
@@ -904,9 +1359,9 @@ function buildAnswerForm(item) {
         "Save Answer";
 
 
-    // ----------------------------------
+    // =================================================
     // STATUS TEXT
-    // ----------------------------------
+    // =================================================
 
     const statusText =
         document.createElement(
@@ -917,9 +1372,9 @@ function buildAnswerForm(item) {
         "answer-form-status";
 
 
-    // ----------------------------------
+    // =================================================
     // CLICK EVENT
-    // ----------------------------------
+    // =================================================
 
     submitButton.addEventListener(
         "click",
@@ -946,9 +1401,12 @@ function buildAnswerForm(item) {
             }
 
 
-            // Loading state
+            // Loading
 
             submitButton.disabled =
+                true;
+
+            textarea.disabled =
                 true;
 
             submitButton.textContent =
@@ -1040,7 +1498,7 @@ function buildAnswerForm(item) {
                     "answer-form-status answer-form-success";
 
 
-                // Reload dashboard
+                // Reload
 
                 await loadDashboard();
 
@@ -1059,11 +1517,15 @@ function buildAnswerForm(item) {
                         error
                     );
 
+
                 statusText.className =
                     "answer-form-status answer-form-error";
 
 
                 submitButton.disabled =
+                    false;
+
+                textarea.disabled =
                     false;
 
                 submitButton.textContent =
@@ -1075,9 +1537,9 @@ function buildAnswerForm(item) {
     );
 
 
-    // ----------------------------------
-    // APPEND ELEMENTS
-    // ----------------------------------
+    // =================================================
+    // APPEND
+    // =================================================
 
     wrapper.appendChild(
         textarea
@@ -1097,9 +1559,9 @@ function buildAnswerForm(item) {
 }
 
 
-// ==========================================
+// ============================================================
 // FORMAT DATE
-// ==========================================
+// ============================================================
 
 function formatDate(value) {
 
@@ -1141,9 +1603,9 @@ function formatDate(value) {
 }
 
 
-// ==========================================
+// ============================================================
 // FORMAT NUMBER
-// ==========================================
+// ============================================================
 
 function formatNumber(value) {
 
@@ -1152,7 +1614,9 @@ function formatNumber(value) {
 
 
     if (
-        !Number.isFinite(number)
+        !Number.isFinite(
+            number
+        )
     ) {
 
         return "0";
@@ -1167,67 +1631,105 @@ function formatNumber(value) {
 }
 
 
-// ==========================================
+// ============================================================
 // SHOW LOADING
-// ==========================================
+// ============================================================
 
 function showLoading() {
 
-    elements.loadingMessage.classList.remove(
-        "hidden"
-    );
+    if (
+        elements.loadingMessage
+    ) {
+
+        elements.loadingMessage.classList.remove(
+            "hidden"
+        );
+
+    }
 
 }
 
 
-// ==========================================
+// ============================================================
 // HIDE LOADING
-// ==========================================
+// ============================================================
 
 function hideLoading() {
 
-    elements.loadingMessage.classList.add(
-        "hidden"
-    );
+    if (
+        elements.loadingMessage
+    ) {
+
+        elements.loadingMessage.classList.add(
+            "hidden"
+        );
+
+    }
 
 }
 
 
-// ==========================================
+// ============================================================
 // SHOW ERROR
-// ==========================================
+// ============================================================
 
 function showError(message) {
 
-    elements.errorText.textContent =
-        message;
+    if (
+        elements.errorText
+    ) {
 
-    elements.errorMessage.classList.remove(
-        "hidden"
-    );
+        elements.errorText.textContent =
+            message;
+
+    }
+
+
+    if (
+        elements.errorMessage
+    ) {
+
+        elements.errorMessage.classList.remove(
+            "hidden"
+        );
+
+    }
 
 }
 
 
-// ==========================================
+// ============================================================
 // HIDE ERROR
-// ==========================================
+// ============================================================
 
 function hideError() {
 
-    elements.errorText.textContent =
-        "";
+    if (
+        elements.errorText
+    ) {
 
-    elements.errorMessage.classList.add(
-        "hidden"
-    );
+        elements.errorText.textContent =
+            "";
+
+    }
+
+
+    if (
+        elements.errorMessage
+    ) {
+
+        elements.errorMessage.classList.add(
+            "hidden"
+        );
+
+    }
 
 }
 
 
-// ==========================================
+// ============================================================
 // REFRESH BUTTON
-// ==========================================
+// ============================================================
 
 function setupRefreshButton() {
 
@@ -1248,9 +1750,9 @@ function setupRefreshButton() {
 }
 
 
-// ==========================================
+// ============================================================
 // REFRESH BUTTON LOADING
-// ==========================================
+// ============================================================
 
 function setRefreshButtonLoading(
     isLoading
@@ -1277,9 +1779,9 @@ function setRefreshButtonLoading(
 }
 
 
-// ==========================================
+// ============================================================
 // API STATUS
-// ==========================================
+// ============================================================
 
 function setAPIStatus(
     online
@@ -1317,9 +1819,9 @@ function setAPIStatus(
 }
 
 
-// ==========================================
+// ============================================================
 // ERROR MESSAGE
-// ==========================================
+// ============================================================
 
 function getErrorMessage(error) {
 
@@ -1368,14 +1870,16 @@ function getErrorMessage(error) {
 }
 
 
-// ==========================================
+// ============================================================
 // SIDEBAR NAVIGATION
-// ==========================================
+// ============================================================
 
 function setupNavigation() {
 
 
-    // Dashboard
+    // =================================================
+    // DASHBOARD
+    // =================================================
 
     if (
         elements.dashboardNav
@@ -1403,7 +1907,9 @@ function setupNavigation() {
     }
 
 
-    // Feedback
+    // =================================================
+    // FEEDBACK
+    // =================================================
 
     if (
         elements.feedbackNav
@@ -1428,7 +1934,9 @@ function setupNavigation() {
     }
 
 
-    // Reviews
+    // =================================================
+    // REVIEWS
+    // =================================================
 
     if (
         elements.reviewsNav
@@ -1455,9 +1963,9 @@ function setupNavigation() {
 }
 
 
-// ==========================================
-// ACTIVATE NAVIGATION BUTTON
-// ==========================================
+// ============================================================
+// ACTIVATE NAVIGATION
+// ============================================================
 
 function activateNav(
     activeButton
@@ -1502,9 +2010,9 @@ function activateNav(
 }
 
 
-// ==========================================
+// ============================================================
 // SCROLL TO SECTION
-// ==========================================
+// ============================================================
 
 function scrollToSection(
     section
@@ -1527,9 +2035,9 @@ function scrollToSection(
 }
 
 
-// ==========================================
+// ============================================================
 // CONSOLE INFORMATION
-// ==========================================
+// ============================================================
 
 console.log(
     "ITNEXUS Admin Dashboard JavaScript loaded."
@@ -1538,4 +2046,18 @@ console.log(
 console.log(
     "API:",
     API_URL
+);
+
+console.log(
+    "Delete Feedback API:",
+    API_ENDPOINTS.deleteFeedback(
+        "{id}"
+    )
+);
+
+console.log(
+    "Delete Review API:",
+    API_ENDPOINTS.deleteReview(
+        "{id}"
+    )
 );

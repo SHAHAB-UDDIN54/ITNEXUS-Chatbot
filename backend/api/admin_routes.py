@@ -40,25 +40,37 @@ def add_answer_to_knowledge_base(
     """
 
     try:
+
         question = str(question).strip()
         answer = str(answer).strip()
 
         if not question or not answer:
+
             logger.warning(
                 "Cannot add empty admin answer to knowledge base."
             )
+
             return False
 
-        # Keep question + answer together.
+        # ----------------------------------------------------
+        # Question + Answer
+        # ----------------------------------------------------
+
         content = (
             f"Question: {question}\n"
             f"Answer: {answer}"
         )
 
-        # Create embedding.
+        # ----------------------------------------------------
+        # Create embedding
+        # ----------------------------------------------------
+
         embedding = create_embedding(content)
 
-        # Store in vector database.
+        # ----------------------------------------------------
+        # Store in vector database
+        # ----------------------------------------------------
+
         store_embedding(
             content=content,
             embedding=embedding,
@@ -78,6 +90,7 @@ def add_answer_to_knowledge_base(
         return True
 
     except Exception:
+
         logger.exception(
             "Failed to add review #%s answer to knowledge base.",
             review_id
@@ -100,6 +113,7 @@ def get_admin_stats():
     cursor = None
 
     try:
+
         conn = get_db_connection()
         cursor = conn.cursor()
 
@@ -182,7 +196,10 @@ def get_admin_stats():
         }
 
     except Exception:
-        logger.exception("Admin stats error.")
+
+        logger.exception(
+            "Admin stats error."
+        )
 
         raise HTTPException(
             status_code=500,
@@ -190,6 +207,7 @@ def get_admin_stats():
         )
 
     finally:
+
         if cursor:
             cursor.close()
 
@@ -211,6 +229,7 @@ def get_feedback():
     cursor = None
 
     try:
+
         conn = get_db_connection()
         cursor = conn.cursor()
 
@@ -247,7 +266,10 @@ def get_feedback():
         }
 
     except Exception:
-        logger.exception("Admin feedback error.")
+
+        logger.exception(
+            "Admin feedback error."
+        )
 
         raise HTTPException(
             status_code=500,
@@ -255,6 +277,101 @@ def get_feedback():
         )
 
     finally:
+
+        if cursor:
+            cursor.close()
+
+        if conn:
+            conn.close()
+
+
+# ============================================================
+# DELETE FEEDBACK
+# ============================================================
+
+@router.delete("/feedback/{feedback_id}")
+def delete_feedback(feedback_id: int):
+    """
+    Permanently delete one feedback record.
+
+    Example:
+        DELETE /api/admin/feedback/15
+    """
+
+    conn = None
+    cursor = None
+
+    try:
+
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        # ----------------------------------------------------
+        # Delete feedback
+        # ----------------------------------------------------
+
+        cursor.execute(
+            """
+            DELETE FROM feedback
+            WHERE id = %s
+            RETURNING id;
+            """,
+            (feedback_id,)
+        )
+
+        deleted_row = cursor.fetchone()
+
+        # ----------------------------------------------------
+        # Feedback not found
+        # ----------------------------------------------------
+
+        if not deleted_row:
+
+            conn.rollback()
+
+            raise HTTPException(
+                status_code=404,
+                detail="Feedback not found."
+            )
+
+        # ----------------------------------------------------
+        # Commit
+        # ----------------------------------------------------
+
+        conn.commit()
+
+        logger.info(
+            "Feedback #%s deleted successfully.",
+            feedback_id
+        )
+
+        return {
+            "status": "success",
+            "message": "Feedback deleted successfully.",
+            "deleted_id": deleted_row[0]
+        }
+
+    except HTTPException:
+
+        raise
+
+    except Exception:
+
+        if conn:
+            conn.rollback()
+
+        logger.exception(
+            "Failed to delete feedback #%s.",
+            feedback_id
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to delete feedback."
+        )
+
+    finally:
+
         if cursor:
             cursor.close()
 
@@ -276,6 +393,7 @@ def get_review_questions():
     cursor = None
 
     try:
+
         conn = get_db_connection()
         cursor = conn.cursor()
 
@@ -314,7 +432,10 @@ def get_review_questions():
         }
 
     except Exception:
-        logger.exception("Admin reviews error.")
+
+        logger.exception(
+            "Admin reviews error."
+        )
 
         raise HTTPException(
             status_code=500,
@@ -322,6 +443,108 @@ def get_review_questions():
         )
 
     finally:
+
+        if cursor:
+            cursor.close()
+
+        if conn:
+            conn.close()
+
+
+# ============================================================
+# DELETE REVIEW QUESTION
+# ============================================================
+
+@router.delete("/reviews/{review_id}")
+def delete_review_question(review_id: int):
+    """
+    Permanently delete one review question.
+
+    This works for BOTH:
+
+        pending questions
+        reviewed questions
+
+    Example:
+        DELETE /api/admin/reviews/10
+    """
+
+    conn = None
+    cursor = None
+
+    try:
+
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        # ----------------------------------------------------
+        # Delete review question
+        # ----------------------------------------------------
+
+        cursor.execute(
+            """
+            DELETE FROM review_questions
+            WHERE id = %s
+            RETURNING id, question, status;
+            """,
+            (review_id,)
+        )
+
+        deleted_row = cursor.fetchone()
+
+        # ----------------------------------------------------
+        # Review question not found
+        # ----------------------------------------------------
+
+        if not deleted_row:
+
+            conn.rollback()
+
+            raise HTTPException(
+                status_code=404,
+                detail="Review question not found."
+            )
+
+        # ----------------------------------------------------
+        # Commit deletion
+        # ----------------------------------------------------
+
+        conn.commit()
+
+        logger.info(
+            "Review question #%s deleted successfully.",
+            review_id
+        )
+
+        return {
+            "status": "success",
+            "message": "Review question deleted successfully.",
+            "deleted_id": deleted_row[0],
+            "question": deleted_row[1],
+            "previous_status": deleted_row[2]
+        }
+
+    except HTTPException:
+
+        raise
+
+    except Exception:
+
+        if conn:
+            conn.rollback()
+
+        logger.exception(
+            "Failed to delete review question #%s.",
+            review_id
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to delete review question."
+        )
+
+    finally:
+
         if cursor:
             cursor.close()
 
@@ -339,13 +562,15 @@ def review_question(
     payload: ReviewAnswerRequest
 ):
     """
-    Admin answers a pending review question.
+    Admin answers a review question.
 
     Process:
-        1. Validate admin answer.
+
+        1. Validate answer.
         2. Update review_questions.
-        3. Mark review as reviewed.
-        4. Add Q&A to vector knowledge base.
+        3. Mark question as reviewed.
+        4. Save reviewed time.
+        5. Add Q&A to vector knowledge base.
     """
 
     answer = (
@@ -354,7 +579,12 @@ def review_question(
         else ""
     )
 
+    # --------------------------------------------------------
+    # Validate answer
+    # --------------------------------------------------------
+
     if not answer:
+
         raise HTTPException(
             status_code=400,
             detail="Answer cannot be empty."
@@ -364,6 +594,7 @@ def review_question(
     cursor = None
 
     try:
+
         conn = get_db_connection()
         cursor = conn.cursor()
 
@@ -400,6 +631,7 @@ def review_question(
         # ----------------------------------------------------
 
         if not row:
+
             conn.rollback()
 
             raise HTTPException(
@@ -430,11 +662,14 @@ def review_question(
         # ----------------------------------------------------
 
         if added_to_kb:
+
             message = (
                 "Review question answered and "
                 "knowledge base updated."
             )
+
         else:
+
             message = (
                 "Review question answered, but the "
                 "knowledge base update failed. "
@@ -456,9 +691,11 @@ def review_question(
         }
 
     except HTTPException:
+
         raise
 
     except Exception:
+
         if conn:
             conn.rollback()
 
@@ -473,6 +710,7 @@ def review_question(
         )
 
     finally:
+
         if cursor:
             cursor.close()
 
