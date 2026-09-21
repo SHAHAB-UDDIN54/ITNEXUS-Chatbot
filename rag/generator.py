@@ -279,7 +279,10 @@ the question, respond exactly with:
         print("=" * 60)
 
         print("Answer:")
-        print(answer)
+        try:
+            print(answer)
+        except UnicodeEncodeError:
+            print(answer.encode("ascii", errors="replace").decode("ascii"))
 
         print("=" * 60)
 
